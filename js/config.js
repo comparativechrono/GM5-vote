@@ -4,7 +4,7 @@
 export const CONFIG = {
   // The web app's address, ending in /exec. Leave it empty for demo mode, where answers stay
   // in one browser: open the presenter page and a few student tabs side by side to try it.
-  backendUrl: '',
+  backendUrl: 'https://script.google.com/macros/s/AKfycbwIG4LNlFM-CKOcVHdYWxVRsD6bYWlHoZS5Kd6h6JLo72aoYpdKDMcE9xe_6wueeeMi/exec',
 
   // The address the QR code shows. Empty: the students' page next to the presenter page.
   joinUrl: '',
