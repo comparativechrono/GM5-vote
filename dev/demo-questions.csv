@@ -1,0 +1,10 @@
+Practical,Title,Day,Book section,Question ID,Required or optional,Question (as in the book),Suggested answer box,Expected answer (demonstrator copy),Demonstrator tip
+Practical 1,Demo questions: the command line,,1. Files and folders,Q1.1,Required,"Which command lists the files in a folder, with their sizes?",Short answer,"ls -l (or ls -lh for sizes in K, M and G).",
+Practical 1,Demo questions: the command line,,1. Files and folders,Q1.2,Required,Why is it a good idea to make raw data files read-only?,Paragraph,"So that a slip of a command cannot change or delete them, and every analysis can start again from the same files.",Ask who has deleted a file by mistake with rm. There is no wastebasket on the command line.
+Practical 1,Demo questions: the command line,,2. Counting,Q1.3,Required,Write a command that counts the lines of reads.txt.,Command (one line),wc -l reads.txt,
+Practical 2,Demo questions: reads and alignment,,1. FASTQ,Q2.1,Required,How many lines does one read take in a FASTQ file?,Short answer,"Four: the name, the bases, a + line and the qualities.",
+Practical 2,Demo questions: reads and alignment,,2. Alignment,Q2.2,Required,What does a mapping quality (MAPQ) of 0 tell you about a read?,Paragraph,"That the read aligns equally well to more than one place, so where it came from is uncertain.",A good moment to mention repeats and paralogous genes.
+Practical 2,Demo questions: reads and alignment,,2. Alignment,Q2.3,Required,Write a loop that prints the name of every .fastq.gz file in the folder.,Code (several lines),"for f in *.fastq.gz; do
+  echo ""$f""
+done",
+Practical 2,Demo questions: reads and alignment,,2. Alignment,Q2.4,Optional,What does an S in a CIGAR string mean?,Short answer,"Soft clipping: bases at the end of the read that are not aligned, but are kept in the record.",

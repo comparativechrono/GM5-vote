@@ -1,0 +1,72 @@
+/* Shared by the presenter's page and the students' page: fonts, colours, controls, answers. */
+
+@font-face { font-family: 'Recap Sans'; src: url('../fonts/RecapSans-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Recap Sans'; src: url('../fonts/RecapSans-Italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Recap Sans'; src: url('../fonts/RecapSans-Medium.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Recap Sans'; src: url('../fonts/RecapSans-SemiBold.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Recap Mono'; src: url('../fonts/RecapMono-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+
+:root {
+  /* the GM5 practicals' teal for the course; Okabe–Ito green and orange for our answer and notes */
+  --accent: #0B6B8A;
+  --accent-dark: #08546D;
+  --accent-ink: #0B6B8A;
+  --accent-tint: #E2F1F6;
+  --ink: #1B2333;
+  --muted: #5A6372;
+  --hair: #D7DBE3;
+  --paper: #FFFFFF;
+  --surround: #EEF0F4;
+  --green: #009E73;
+  --green-ink: #00775A;
+  --green-tint: #DDF2EA;
+  --orange: #E69F00;
+  --orange-ink: #8F5F00;
+  --orange-tint: #FCF1D8;
+  --red-ink: #A84A00;
+  --red-tint: #FBE9DF;
+  --focus: #0072B2;
+  --sans: 'Recap Sans', 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'Recap Mono', 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  color: var(--ink);
+  background: var(--surround);
+  font-variant-numeric: lining-nums;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, p, ol, ul, dl, figure, blockquote { margin: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+code, .mono { font-family: var(--mono); letter-spacing: -0.01em; }
+b, strong { font-weight: 600; }
+a { color: var(--accent-ink); }
+[hidden] { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+/* ------------------------------------------------------------------ buttons */
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.4em;
+  min-height: 40px; padding: 0.45em 1em;
+  border: 1px solid var(--hair); border-radius: 6px;
+  background: var(--paper); color: var(--ink);
+  font-weight: 500; font-size: 15px; line-height: 1.2; cursor: pointer;
+}
+.btn:hover { border-color: var(--muted); }
+.btn:disabled { opacity: 0.45; cursor: default; }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn-primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+.btn-quiet { border-color: transparent; background: transparent; color: var(--muted); }
+.btn-quiet:hover { color: var(--ink); border-color: var(--hair); }
+.btn-small { min-height: 32px; padding: 0.3em 0.75em; font-size: 14px; }
+
+#toasts { position: fixed; z-index: 50; left: 50%; bottom: 24px; transform: translateX(-50%); display: flex; flex-direction: column; gap: 8px; align-items: center; pointer-events: none; }
+.toast { background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 6px; font-size: 15px; }
