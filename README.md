@@ -70,6 +70,8 @@ Students answer at their own pace. The column on the left shows how many have an
 | S | Settings |
 | ? | All the keys |
 
+A link can open a question: **present.html#Q3.6** opens question 3.6, and **present.html#P3** Practical 3. The question badges on the practicals' slides are links of this kind, so clicking one in the slide show brings up that question's answers. The address follows you as you move, so reloading the page keeps your place.
+
 A presentation clicker works: it sends Page Down and Page Up. The × beside an answer hides it from the screen (for good, until you show it again with **H**). Answers that say the same thing are counted together: case, spaces, a full stop at the end and the commas in a number don't count, so *12,345* and *12345.* are one answer.
 
 ## The answers in the sheet

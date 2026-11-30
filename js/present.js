@@ -72,9 +72,25 @@ function useData(data, full) {
   S.full = !!full;
 }
 
+// A link to present.html#Q3.6 opens that question (the question badges on the practicals' slides
+// are such links); #P3 opens Practical 3 where it was left.
+function fromHash() {
+  const id = decodeURIComponent(window.location.hash.slice(1));
+  if (S.byId[id]) return id;
+  if (S.byP[id] && S.byP[id].length) return S.lastIn[id] && S.byId[S.lastIn[id]] ? S.lastIn[id] : S.byP[id][0].id;
+  return null;
+}
+window.addEventListener('hashchange', () => {
+  if (!S.data) return;
+  const id = fromHash();
+  if (id && id !== S.at) go(id);
+});
+
 function startingQuestion() {
   const pos = loadPos();
   S.lastIn = pos.lastIn || {};
+  const linked = fromHash();
+  if (linked) return linked;
   if (S.byId[pos.at]) return pos.at;
   const today = dayIndex(S.data.practicals, new Date());
   const p = S.data.practicals[today >= 0 ? today : 0];
@@ -274,6 +290,8 @@ function go(id) {
   S.lastIn[S.byId[id].p] = id;
   S.live = S.live && S.live.q === id ? S.live : null;
   savePos();
+  // keep the address on this question, so that reloading the page stays here
+  if (window.location.hash !== `#${id}`) history.replaceState(null, '', `#${id}`);
   if (S.overlay !== 'menu') closeOverlay();
   renderSlide();
   if (!before || before.p !== q().p) updateJoin();
